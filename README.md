@@ -1,6 +1,6 @@
 # nspawn2go
 
-![screenshot](https://raw.githubusercontent.com/boronine/nspawn2go/master/screenshot.jpg)
+![screenshot](https://raw.githubusercontent.com/boronine/nspawn2go/main/screenshot.jpg)
 
 ## What is it?
 
@@ -73,7 +73,7 @@ pacman -S python3 debootstrap
 Download and run nspawn2go:
 
 ```
-wget https://raw.githubusercontent.com/boronine/nspawn2go/master/nspawn2go.py
+wget https://raw.githubusercontent.com/boronine/nspawn2go/main/nspawn2go.py
 sudo python3 nspawn2go.py
 ```
 
@@ -88,6 +88,26 @@ If you wish to delete your unused containers you can do it safely like so:
 machinectl stop $VMNAME
 rm -rf /var/lib/machines/$VMNAME
 rm /etc/systemd/nspawn/$VMNAME.nspawn
+```
+
+## Backups
+
+Make a backup:
+
+```bash
+tar -cf $VMNAME.tar /etc/systemd/nspawn/$VMNAME.nspawn /var/lib/machines/$VMNAME
+```
+
+Restore a backup:
+
+```bash
+tar -xf $VMNAME.tar -C /
+```
+
+Transfer to another host:
+
+```bash
+tar -cf - /etc/systemd/nspawn/$VMNAME.nspawn /var/lib/machines/$VMNAME | ssh user@remotehost "sudo tar -xf - -C /"
 ```
 
 ## Caveats

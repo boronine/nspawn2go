@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Copyright 2021 Alexei Boronine
+Copyright 2025 Alexei Boronine
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
 documentation files (the "Software"), to deal in the Software without restriction, including without limitation
@@ -279,8 +279,7 @@ try:
     PrivateUsers={PRIVATE_USERS}
     
     [Network]
-    VirtualEthernet=no
-    ''')
+    VirtualEthernet=no\n''')
 
     # NOTE: This command accepts --password "{VMPASS}", but this doesn't work for some reason
     run_nspawn(f'useradd --create-home --shell /bin/bash {USER_NAME}')
