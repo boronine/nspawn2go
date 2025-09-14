@@ -123,7 +123,7 @@ VMNAME = param('VMNAME',
 VMRELEASE: str = param('VMRELEASE',
                        prompt="Debian release",
                        default='stable',
-                       choices=['stable', 'testing'])
+                       choices=['oldstable', 'stable', 'testing'])
 
 VMSSHD: bool = param('VMSSHD',
                      prompt='Install SSH server?',
